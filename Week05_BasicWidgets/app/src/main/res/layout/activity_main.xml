@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="5주차 기본 위젯 실습"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnExample31"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 3-1 TextView - XML"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample32"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 3-2 TextView - Kotlin"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample33"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 3-3 Button"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample34"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 3-4 EditText"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample35"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 3-5 ImageView"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample36"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 3-6 ImageButton" />
+
+</LinearLayout>

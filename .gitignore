@@ -1,0 +1,16 @@
+# 학기 전체 실습 통합 이전의 개별 참고용 프로젝트 (Week05_BasicWidgets로 통합됨) - 저장소에는 올리지 않음
+/3_3/
+/3_4/
+/3_5/
+/3_6/
+
+# Android / Gradle 공통
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
