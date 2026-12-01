@@ -1,76 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 예제 4-1 제약 레이아웃을 적용하여 주사위 숫자 연산하기 -->
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:padding="16dp"
     tools:context=".Example41Activity">
 
     <TextView
-        android:id="@+id/textViewTitle"
-        android:layout_width="wrap_content"
+        android:id="@+id/txtView"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="left"
         android:text="ConstraintLayout 실습"
-        android:textColor="@color/title_green"
-        android:textSize="22sp"
+        android:textColor="#8BC34A"
+        android:textSize="25sp"
         android:textStyle="bold|italic"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 주사위 2개: 체인으로 묶어 화면 가운데 정렬 -->
     <ImageView
-        android:id="@+id/imageViewDiceA"
+        android:id="@+id/imgView1"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="120dp"
         android:layout_marginTop="24dp"
-        android:contentDescription="주사위 A"
-        android:src="@drawable/dice1"
-        app:layout_constraintEnd_toStartOf="@id/imageViewDiceB"
-        app:layout_constraintHorizontal_chainStyle="packed"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textViewTitle" />
-
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtView"
+        app:srcCompat="@drawable/dice1"/>
     <ImageView
-        android:id="@+id/imageViewDiceB"
+        android:id="@+id/imgView2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:contentDescription="주사위 B"
-        android:src="@drawable/dice1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/imageViewDiceA"
-        app:layout_constraintTop_toTopOf="@id/imageViewDiceA" />
-
+        android:layout_marginEnd="120dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtView"
+        app:srcCompat="@drawable/dice3"/>
     <EditText
-        android:id="@+id/editTextSum"
-        android:layout_width="wrap_content"
+        android:id="@+id/txtEdit"
+        android:layout_width="100dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:ems="10"
         android:gravity="center"
         android:hint="합계는?"
-        android:inputType="number"
-        android:minWidth="80dp"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageViewDiceA" />
-
+        android:inputType="textPersonName"
+        android:textColor="#2196F3"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgView1"/>
     <Button
-        android:id="@+id/buttonResult"
-        android:layout_width="0dp"
+        android:id="@+id/btnResult"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:backgroundTint="@color/button_cyan"
-        android:onClick="onClickResult"
         android:text="결과보기"
-        android:textSize="20sp"
+        android:onClick="onClickChoice"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/editTextSum" />
-
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtEdit"/>
+    <Button
+        android:id="@+id/btnSuffle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="섞기"
+        android:onClick="onClickSuffle"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnResult"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

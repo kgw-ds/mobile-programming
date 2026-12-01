@@ -1,59 +1,70 @@
 package com.example.week06_layout
 
+// 예제 4-1 제약 레이아웃 - 주사위 연산
+
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
-// 예제 4-1 제약 레이아웃을 적용하여 주사위 숫자 연산하기
 class Example41Activity : AppCompatActivity() {
-
-    // 주사위 이미지 리소스 배열 선언
-    private val diceNumber = intArrayOf(
-        R.drawable.dice1, R.drawable.dice2,
-        R.drawable.dice3, R.drawable.dice4,
-        R.drawable.dice5, R.drawable.dice6
+    lateinit var imgView1: ImageView
+    lateinit var imgView2: ImageView
+    lateinit var txtEditR: EditText
+    var diceNumber = intArrayOf(
+        R.drawable.dice1,
+        R.drawable.dice2,
+        R.drawable.dice3,
+        R.drawable.dice4,
+        R.drawable.dice5,
+        R.drawable.dice6,
     )
-
-    private var numA = 0
-    private var numB = 0
-
-    private lateinit var ivDiceA: ImageView
-    private lateinit var ivDiceB: ImageView
-    private lateinit var etSum: EditText
+    var num1 = 0
+    var num2 = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_example41)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        imgView1 = findViewById(R.id.imgView1)
+        imgView2 = findViewById(R.id.imgView2)
+        txtEditR = findViewById(R.id.txtEdit)
 
-        ivDiceA = findViewById(R.id.imageViewDiceA)
-        ivDiceB = findViewById(R.id.imageViewDiceB)
-        etSum = findViewById(R.id.editTextSum)
-
-        // 주사위 값 랜덤으로 설정 (1~6)
-        numA = (1..6).random()
-        numB = (1..6).random()
-
-        // 주사위 값에 맞는 이미지 출력
-        ivDiceA.setImageResource(diceNumber[numA - 1])
-        ivDiceB.setImageResource(diceNumber[numB - 1])
+        num1 = (1..6).random()
+        num2 = (1..6).random()
+        imgView1.setImageResource(diceNumber[num1 - 1])
+        imgView2.setImageResource(diceNumber[num2 - 1])
     }
 
-    // <결과보기> 버튼 클릭 시 호출되는 메서드
-    fun onClickResult(view: View) {
-        val answer = etSum.text.toString().toIntOrNull()
-
-        if (answer == null) {
-            Toast.makeText(this, "합계를 입력하세요", Toast.LENGTH_SHORT).show()
+    fun onClickChoice(view: View?) {
+        val inputStr = txtEditR.text.toString()
+        val num = inputStr.toIntOrNull()
+        if (num == null) {
+            Toast.makeText(applicationContext, "숫자를 입력하세요.", Toast.LENGTH_SHORT).show()
             return
         }
-
-        if (answer == numA + numB) {
-            Toast.makeText(this, "맞았습니다", Toast.LENGTH_SHORT).show()
+        if (num == num1 + num2) {
+            Toast.makeText(applicationContext, "맞았습니다.", Toast.LENGTH_LONG).show()
         } else {
-            Toast.makeText(this, "틀렸습니다", Toast.LENGTH_SHORT).show()
+            Toast.makeText(applicationContext, "틀렸습니다.", Toast.LENGTH_LONG).show()
         }
+    }
+
+    fun onClickSuffle(view: View?) {
+        num1 = (1..6).random()
+        num2 = (1..6).random()
+        imgView1.setImageResource(diceNumber[num1 - 1])
+        imgView2.setImageResource(diceNumber[num2 - 1])
+        txtEditR.setText("")
     }
 }

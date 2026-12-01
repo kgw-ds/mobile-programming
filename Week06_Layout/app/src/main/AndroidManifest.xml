@@ -24,20 +24,22 @@
         <activity
             android:name=".Example41Activity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:theme="@style/Theme.Week06Layout.Ex41" />
 
         <activity
             android:name=".Example42Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week06Layout.Ex42" />
 
         <activity
             android:name=".Example43Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week06Layout.Ex43" />
 
         <activity
             android:name=".Example44Activity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:theme="@style/Theme.Week06Layout.Ex44" />
     </application>
 
 </manifest>

@@ -6,4 +6,24 @@
     </style>
 
     <style name="Theme.Week06Layout" parent="Base.Theme.Week06Layout" />
+
+    <!-- 예제 4-1 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week06Layout.Ex41" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week06Layout.Ex41" parent="Base.Theme.Week06Layout.Ex41" />
+
+    <!-- 예제 4-2 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week06Layout.Ex42" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week06Layout.Ex42" parent="Base.Theme.Week06Layout.Ex42" />
+
+    <!-- 예제 4-3 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week06Layout.Ex43" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week06Layout.Ex43" parent="Base.Theme.Week06Layout.Ex43" />
+
+    <!-- 예제 4-4 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week06Layout.Ex44" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week06Layout.Ex44" parent="Base.Theme.Week06Layout.Ex44" />
 </resources>
