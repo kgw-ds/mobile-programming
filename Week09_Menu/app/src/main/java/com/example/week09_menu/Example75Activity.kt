@@ -1,5 +1,8 @@
 package com.example.week09_menu
 
+// 예제 7-5 툴 바 - 과일 연산 정답/오답
+
+import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -8,102 +11,139 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
-// 예제 7-5 툴 바에 과일 개수 연산의 정답/오답 횟수 출력하기
 class Example75Activity : AppCompatActivity() {
+    lateinit var m_OkCount : TextView
+    lateinit var m_NoCount : TextView
+    lateinit var fruitObjA : ImageView
+    lateinit var fruitObjB : ImageView
+    lateinit var fruitObjC : ImageView
 
-    // 과일 이미지와 값: 체리 3, 레몬 6, 사과 8, 바나나 1
-    private val fruitImages = intArrayOf(R.drawable.fruit1, R.drawable.fruit2, R.drawable.fruit3, R.drawable.fruit4)
-    private val fruitValues = intArrayOf(3, 6, 8, 1)
-
-    private lateinit var ivFruits: Array<ImageView>
-    private lateinit var tvOps: Array<TextView>
-    private lateinit var etAnswer: EditText
-
-    private var answer = 0
-    private var correctCount = 0
-    private var wrongCount = 0
-    private var tvCorrectCount: TextView? = null
-    private var tvWrongCount: TextView? = null
+    //과일 이미지 배열
+    var fruit = intArrayOf(R.drawable.fruit1, R.drawable.fruit2, R.drawable.fruit3,  R.drawable.fruit4)
+    var imageviewId = intArrayOf(R.id.fruit1,  R.id.fruit2,  R.id.fruit3)
+    var operaterSign =  arrayOf("+", "-" )
+    var operaterId = intArrayOf(R.id.op1, R.id.op2)
+    var fruitCount = intArrayOf(3, 6, 8, 1)
+    var ivObj = arrayOfNulls<ImageView>(3)
+    var opObj = arrayOfNulls<TextView>(2)
+    //선택된 과일 및 연산자를 저장할 배열
+    var fruitImage =  IntArray(3)
+    var operater =  IntArray(2)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // enableEdgeToEdge()
         setContentView(R.layout.activity_example75)
-
-        // 레이아웃에 넣은 툴 바를 앱 바로 사용
-        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
-
-        ivFruits = arrayOf(
-            findViewById(R.id.imageViewFruit1),
-            findViewById(R.id.imageViewFruit2),
-            findViewById(R.id.imageViewFruit3)
-        )
-        tvOps = arrayOf(findViewById(R.id.textViewOp1), findViewById(R.id.textViewOp2))
-        etAnswer = findViewById(R.id.editTextAnswer)
-
-        findViewById<Button>(R.id.buttonRestart).setOnClickListener { makeQuiz() }
-        findViewById<Button>(R.id.buttonResult).setOnClickListener { checkAnswer() }
-
-        makeQuiz()
-    }
-
-    // 과일 3개와 +/- 연산자를 랜덤으로 정해 문제 만들기
-    private fun makeQuiz() {
-        val picks = IntArray(3) { (0..3).random() }
-        picks.forEachIndexed { i, f -> ivFruits[i].setImageResource(fruitImages[f]) }
-
-        answer = fruitValues[picks[0]]
-        for (i in 0 until 2) {
-            val isPlus = (0..1).random() == 0
-            tvOps[i].text = if (isPlus) "+" else "-"
-            answer += if (isPlus) fruitValues[picks[i + 1]] else -fruitValues[picks[i + 1]]
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
-        etAnswer.setText("")
-    }
-
-    private fun checkAnswer() {
-        val input = etAnswer.text.toString().toIntOrNull()
-        if (input == null) {
-            Toast.makeText(this, "답을 입력하세요", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        if (input == answer) {
-            correctCount++
-            Toast.makeText(this, "맞았습니다", Toast.LENGTH_SHORT).show()
-        } else {
-            wrongCount++
-            Toast.makeText(this, "틀렸습니다", Toast.LENGTH_SHORT).show()
-        }
-        updateCounts()
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.toolbar_menu, menu)
-        tvCorrectCount = menu.findItem(R.id.itemCorrect).actionView?.findViewById(R.id.textViewCorrectCount)
-        tvWrongCount = menu.findItem(R.id.itemWrong).actionView?.findViewById(R.id.textViewWrongCount)
-        updateCounts()
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.itemReset -> {
-                correctCount = 0
-                wrongCount = 0
-                updateCounts()
+        //툴 바 설정
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
+        toolbar.setTitleTextColor(Color.WHITE)
+        val editText : EditText = findViewById(R.id.answer)
+        val button1 : Button = findViewById(R.id.button1)
+        val button2 : Button = findViewById(R.id.button2)
+        Calculate()        //계산 문제 생성 메서드 호출
+        //정답 확인 버튼 클릭 이벤트 처리
+        button2.setOnClickListener {
+            var result = fruitCount[fruitImage[0]]
+            for (i in 0..1) {
+                if (operater[i]==0) result += fruitCount[fruitImage[i+1]]
+                else result -= fruitCount[fruitImage[i+1]]
             }
-            // 종료: 이 예제 화면을 닫음 (통합 앱이라 예제 목록으로 돌아감)
-            R.id.itemExit -> finish()
-            else -> return super.onOptionsItemSelected(item)
+            val answer = editText.text.toString()
+            if (answer=="") Toast.makeText(applicationContext, "입력해주세요", Toast.LENGTH_SHORT).show()
+            else   if (answer.toInt()==result) {
+                Toast.makeText(applicationContext, "맞았습니다", Toast.LENGTH_SHORT).show()
+                val num = (Integer.parseInt(m_OkCount.text.toString())+1)
+                m_OkCount.text =  num.toString()
+            }
+            else {
+                Toast.makeText(applicationContext, "틀렸습니다", Toast.LENGTH_SHORT).show()
+                val num2 = (Integer.parseInt(m_NoCount.text.toString())+1)
+                m_NoCount.text =  num2.toString()
+            }
         }
-        return true
+        //새 문제 버튼 클릭 이벤트 처리
+        button1.setOnClickListener {
+            editText.text.clear()
+            Calculate()
+        }
     }
-
-    private fun updateCounts() {
-        tvCorrectCount?.text = correctCount.toString()
-        tvWrongCount?.text = wrongCount.toString()
+    //무작위로 새로운 계산 문제를 생성하는 메서드
+    fun Calculate(){
+        //과일 이미지 초기화
+        for (i in 0..2) {
+            fruitImage[i] = i
+        }
+        //과일 이미지 무작위로 섞기
+        for (i in 0..2) {
+            var randNum= (Math.random() * 3).toInt()
+            var swap = fruitImage[randNum]
+            fruitImage[randNum] = fruitImage[i]
+            fruitImage[i] = swap
+        }
+        //이미지 뷰에 무작위 과일 표시
+        for (i in 0..2) {
+            ivObj[i] = findViewById(imageviewId[i])
+            var index = fruitImage[i]
+            ivObj[i]?.setImageResource(fruit[index])
+        }
+        //연산자(+ 또는 -) 무작위 설정
+        for (i in 0..1) {
+            var randNum= (Math.random() * 2).toInt()
+            operater[i] = randNum
+        }
+        //연산자 텍스트 뷰 업데이트
+        for (i in 0..1) {
+            opObj[i] = findViewById(operaterId[i])
+            var index = operater[i]
+            opObj[i]?.text = operaterSign[index]
+        }
+    }
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_75,menu)
+        //'menu_up' 항목을 레이아웃(ok_layout ) 적용
+        val item_ok = menu?.findItem(R.id.menu_up)
+        item_ok?.setActionView(R.layout.yes_layout )
+        val oklayout  = item_ok?.actionView
+        //정답 카운트 텍스트 뷰에 표시
+        if (oklayout != null) {
+            m_OkCount = oklayout.findViewById(R.id.thumbs_up_num)
+        }
+        //'menu_down' 항목을 레이아웃(no_layout ) 적용
+        val item_no = menu?.findItem(R.id.menu_down)
+        item_no?.setActionView(R.layout.no_layout_75 )
+        val nolayout  = item_no?.actionView
+        //오답 카운트 텍스트 뷰에 표시
+        if (nolayout != null) {
+            m_NoCount = nolayout.findViewById(R.id.thumbs_up_num)
+        }
+        return super.onCreateOptionsMenu(menu)
+    }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when(item.itemId) {
+            //'초기화' 메뉴 선택 시 카운트 리셋
+            R.id.menu_init -> {
+                m_OkCount.text="0"
+                m_NoCount.text = "0"
+                return true
+            }
+            //'종료' 메뉴 선택 시 액티비티 종료
+            R.id.menu_close -> {
+                finish()
+                return true
+            }
+        }
+        return super.onOptionsItemSelected(item)
     }
 }

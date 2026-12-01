@@ -1,145 +1,175 @@
 package com.example.week09_menu
 
+// 예제 7-1 옵션 메뉴 - 사칙 연산 퀴즈
+
 import android.os.Bundle
 import android.view.Menu
+import android.view.MenuInflater
 import android.view.MenuItem
+import android.view.View
+import android.widget.ImageButton
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import kotlin.math.roundToInt
 
-// 예제 7-1 옵션 메뉴를 적용한 사칙 연산 퀴즈 만들기
-// 메뉴에서 연산을 고르면 "A ○ ? = C" 문제가 나오고, 위의 숫자 3개 중 ?에 들어갈 숫자를 고름
-class Example71Activity : AppCompatActivity() {
-
-    private val btnImages = intArrayOf(
-        R.drawable.btn0, R.drawable.btn1, R.drawable.btn2, R.drawable.btn3, R.drawable.btn4,
-        R.drawable.btn5, R.drawable.btn6, R.drawable.btn7, R.drawable.btn8, R.drawable.btn9
+class Example71Activity : AppCompatActivity(), View.OnClickListener {
+    lateinit var ivObjA: ImageView
+    lateinit var ivObjB: ImageView
+    lateinit var ivObjOp: ImageView
+    lateinit var ivObjResult: ImageView
+    lateinit var ivObjResult0: ImageView
+    var number = intArrayOf(
+        R.drawable.num0, R.drawable.num1, R.drawable.num2, R.drawable.num3,
+        R.drawable.num4, R.drawable.num5, R.drawable.num6, R.drawable.num7,
+        R.drawable.num8, R.drawable.num9
     )
-    private val numImages = intArrayOf(
-        R.drawable.num0, R.drawable.num1, R.drawable.num2, R.drawable.num3, R.drawable.num4,
-        R.drawable.num5, R.drawable.num6, R.drawable.num7, R.drawable.num8, R.drawable.num9
+    var btnNumber = intArrayOf(
+        R.drawable.btn0, R.drawable.btn1, R.drawable.btn2, R.drawable.btn3,
+        R.drawable.btn4, R.drawable.btn5, R.drawable.btn6, R.drawable.btn7,
+        R.drawable.btn8, R.drawable.btn9
     )
-
-    // 연산자 이미지: op1 + / op2 - / op3 × / op4 % / op5 ? / op6 =
-    private val opPlus = R.drawable.op1
-    private val opMinus = R.drawable.op2
-    private val opTimes = R.drawable.op3
-    private val opMod = R.drawable.op4
-    private val opQuestion = R.drawable.op5
-    private val opEqual = R.drawable.op6
-
-    private lateinit var layoutEquation: LinearLayout
-    private lateinit var ivChoices: Array<ImageView>
-
-    private var operator = '+'
-    private var answer = 0
-    private val choices = IntArray(3)
+    var buttonChoice = intArrayOf(R.id.buttonChoice1, R.id.buttonChoice2, R.id.buttonChoice3)
+    var btnObjChoice : Array<ImageButton?> = arrayOfNulls<ImageButton>(3)
+    var operator = "+"
+    var question = 0
+    var select : Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_example71)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        Calulate("+")
+    }
 
-        // 레이아웃의 툴 바를 앱 바로 사용 → 옵션 메뉴가 툴 바에 표시됨
-        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
-
-        layoutEquation = findViewById(R.id.layoutEquation)
-        ivChoices = arrayOf(
-            findViewById(R.id.imageViewChoice1),
-            findViewById(R.id.imageViewChoice2),
-            findViewById(R.id.imageViewChoice3)
-        )
-
-        ivChoices.forEachIndexed { i, iv ->
-            iv.setOnClickListener {
-                if (choices[i] == answer) {
-                    Toast.makeText(this, "맞았습니다", Toast.LENGTH_SHORT).show()
-                } else {
-                    Toast.makeText(this, "틀렸습니다", Toast.LENGTH_SHORT).show()
+    fun Calulate(operator:String) {
+        var partA = (Math.random() * 9).roundToInt()
+        var partB = (Math.random() * 9).roundToInt()
+        ivObjOp = findViewById(R.id.imageViewOp)
+        var result = 0
+        // 연산자에 따른 계산
+        when (operator) {
+            "+" -> {
+                result = partA + partB
+                ivObjOp.setImageResource(R.drawable.op1)
+            }
+            "-" -> {
+                result = partA - partB
+                ivObjOp.setImageResource(R.drawable.op2)
+            }
+            "*" -> {
+                result = partA * partB
+                ivObjOp.setImageResource(R.drawable.op3)
+            }
+            "%" -> {
+                if (partA == 0) partA = 1
+                if (partB == 0) partB = 1
+                if (partA < partB) {
+                    val swap = partA
+                    partB = partA
+                    partA = swap
                 }
+                result = partA % partB
+                ivObjOp.setImageResource(R.drawable.op4)
             }
         }
+        question = partB
 
-        makeQuiz('+')
+        // 틀린 선택지 생성
+        var wrongAnswer1 = partB - 1
+        if (wrongAnswer1 <0 ) wrongAnswer1 =9
+        var wrongAnswer2 = partB + 1
+        if (wrongAnswer2 > 9) wrongAnswer2 = 0
+        ivObjA = findViewById(R.id.imageViewA)
+        ivObjB = findViewById(R.id.imageViewB)
+        ivObjResult0 = findViewById(R.id.imageViewResult0)
+        ivObjResult = findViewById(R.id.imageViewResult)
+
+        // 이미지 설정
+        ivObjA.setImageResource(number[partA])
+        ivObjResult0.visibility = View.VISIBLE
+
+        // 선택 결과에 따라 레이아웃 설정
+        if (result < 0 ) ivObjResult0.setImageResource(R.drawable.op2)
+        else if (result < 10) ivObjResult0.visibility = View.GONE
+        else ivObjResult0.setImageResource(number[result / 10])
+        if (result < 0 ) ivObjResult.setImageResource(number[(result*-1) % 10])
+        else ivObjResult.setImageResource(number[result % 10])
+
+        // 정답 선택지 설정
+        val index = (Math.random() * 3).toInt()
+        var index2 = index + 1
+        if (index2 == 3) index2 = 0
+        var index3 = index2 + 1
+        if (index3 == 3) index3 = 0
+        select = index
+
+        // 버튼에 이벤트 리스너 설정
+        btnObjChoice[index] = findViewById(buttonChoice[index])
+        btnObjChoice[index2] = findViewById(buttonChoice[index2])
+        btnObjChoice[index3] = findViewById(buttonChoice[index3])
+
+        // 클릭 리스너 설정
+        btnObjChoice[index]?.setOnClickListener(this)
+        btnObjChoice[index2]?.setOnClickListener(this)
+        btnObjChoice[index3]?.setOnClickListener(this)
+
+        // 버튼 이미지 설정
+        btnObjChoice[index]?.setBackgroundResource(btnNumber[partB])
+        btnObjChoice[index2]?.setBackgroundResource(btnNumber[wrongAnswer1])
+        btnObjChoice[index3]?.setBackgroundResource(btnNumber[wrongAnswer2])
     }
 
-    // 옵션 메뉴 생성: res/menu/option_menu.xml
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.option_menu, menu)
-        return true
+    // 버튼 클릭 시 정답 체크
+    override fun onClick(view: View) {
+        when (view.id) {
+            R.id.buttonChoice1 -> if (buttonChoice[select]==R.id.buttonChoice1)
+                Toast.makeText(applicationContext, "맞았습니다", Toast.LENGTH_SHORT).show()
+            else Toast.makeText(applicationContext, "틀렸습니다", Toast.LENGTH_SHORT).show()
+            R.id.buttonChoice2 -> if (buttonChoice[select]==R.id.buttonChoice2)
+                Toast.makeText(applicationContext, "맞았습니다", Toast.LENGTH_SHORT).show()
+            else Toast.makeText(applicationContext, "틀렸습니다", Toast.LENGTH_SHORT).show()
+            R.id.buttonChoice3 -> if (buttonChoice[select]==R.id.buttonChoice3)
+                Toast.makeText(applicationContext, "맞았습니다", Toast.LENGTH_SHORT).show()
+            else Toast.makeText(applicationContext, "틀렸습니다", Toast.LENGTH_SHORT).show()
+        }
     }
 
-    // 옵션 메뉴 항목을 선택했을 때
+    // 메뉴 생성
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        val inflater: MenuInflater = menuInflater
+        inflater.inflate(R.menu.option_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    // 메뉴 항목 선택 처리
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.itemAdd -> makeQuiz('+')
-            R.id.itemSub -> makeQuiz('-')
-            R.id.itemMul -> makeQuiz('*')
-            R.id.itemMod -> makeQuiz('%')
-            else -> return super.onOptionsItemSelected(item)
-        }
-        return true
-    }
-
-    private fun calc(a: Int, b: Int, op: Char): Int = when (op) {
-        '+' -> a + b
-        '-' -> a - b
-        '*' -> a * b
-        else -> a % b
-    }
-
-    // 문제 만들기: A ○ answer = result, 보기 3개 중 1개가 정답
-    private fun makeQuiz(op: Char) {
-        operator = op
-        var a: Int
-        var result: Int
-        var wrongs: List<Int>
-
-        while (true) {
-            a = (0..9).random()
-            answer = if (op == '%') (1..9).random() else (0..9).random()
-            result = calc(a, answer, op)
-
-            // 오답 보기 2개: 넣어도 결과가 같아지는 숫자는 제외해야 정답이 하나뿐
-            val candidates = (0..9).filter { it != answer && !(op == '%' && it == 0) && calc(a, it, op) != result }
-            if (candidates.size >= 2) {
-                wrongs = candidates.shuffled().take(2)
-                break
+        when(item.itemId) {
+            R.id.item01 -> {
+                Calulate("+")
+                return true
+            }
+            R.id.item02 -> {
+                Calulate("-")
+                return true
+            }
+            R.id.item03 -> {
+                Calulate("*")
+                return true
+            }
+            R.id.item04 -> {
+                Calulate("%")
+                return true
             }
         }
-
-        val shuffled = (wrongs + answer).shuffled()
-        for (i in 0 until 3) {
-            choices[i] = shuffled[i]
-            ivChoices[i].setImageResource(btnImages[shuffled[i]])
-        }
-
-        showEquation(a, result)
-    }
-
-    // 칠판에 "A ○ ? = 결과"를 숫자·연산자 이미지로 표시
-    private fun showEquation(a: Int, result: Int) {
-        val images = mutableListOf(numImages[a])
-        images += when (operator) {
-            '+' -> opPlus
-            '-' -> opMinus
-            '*' -> opTimes
-            else -> opMod
-        }
-        images += opQuestion
-        images += opEqual
-        if (result < 0) images += opMinus
-        Math.abs(result).toString().forEach { images += numImages[it - '0'] }
-
-        layoutEquation.removeAllViews()
-        val size = (36 * resources.displayMetrics.density).toInt()
-        for (res in images) {
-            val iv = ImageView(this)
-            iv.layoutParams = LinearLayout.LayoutParams(size, LinearLayout.LayoutParams.MATCH_PARENT)
-            iv.scaleType = ImageView.ScaleType.FIT_CENTER
-            iv.setImageResource(res)
-            layoutEquation.addView(iv)
-        }
+        return super.onOptionsItemSelected(item)
     }
 }

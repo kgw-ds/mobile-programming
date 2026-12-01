@@ -1,114 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 예제 7-3 팝업 메뉴를 적용하여 동물 크기 정렬하기 -->
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
+    android:layout_margin="20dp"
     android:orientation="vertical"
     tools:context=".Example73Activity">
-
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="left"
+        android:text="PopupMenu	실습"
+        android:textColor="#8BC34A"
+        android:textSize="25sp"
+        android:textStyle="bold|italic"	/>
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="PopupMenu 실습"
-            android:textColor="@color/title_green"
-            android:textSize="22sp"
-            android:textStyle="bold|italic" />
-
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
         <Button
-            android:id="@+id/buttonSort"
+            android:id="@+id/button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="@color/button_cyan"
+            android:backgroundTint="#00ACC1"
             android:text="정렬하기"
-            android:textSize="18sp" />
-
+            android:textSize="20sp"	/>
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/layoutResult"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            app:srcCompat="@drawable/bg_big2small"	/>
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center_horizontal"
-            android:orientation="horizontal">
-
-            <!-- 정렬 방향을 알려주는 화살표 (정렬 전에는 숨김) -->
+            android:background="#8000ACC1"
+            android:orientation="vertical">
             <ImageView
-                android:id="@+id/imageViewArrow"
-                android:layout_width="60dp"
+                android:id="@+id/imageView1"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:contentDescription="정렬 방향"
-                android:scaleType="fitXY"
-                android:visibility="invisible" />
-
-            <LinearLayout
-                android:layout_width="120dp"
+                android:layout_weight="1"
+                android:padding="5dp"
+                app:srcCompat="@drawable/image1"	/>
+            <ImageView
+                android:id="@+id/imageView2"
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginStart="16dp"
-                android:background="@color/column_blue"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:id="@+id/imageViewAnimal1"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="동물 1"
-                    android:scaleType="fitCenter" />
-
-                <ImageView
-                    android:id="@+id/imageViewAnimal2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="동물 2"
-                    android:scaleType="fitCenter" />
-
-                <ImageView
-                    android:id="@+id/imageViewAnimal3"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="동물 3"
-                    android:scaleType="fitCenter" />
-
-                <ImageView
-                    android:id="@+id/imageViewAnimal4"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="동물 4"
-                    android:scaleType="fitCenter" />
-
-                <ImageView
-                    android:id="@+id/imageViewAnimal5"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="동물 5"
-                    android:scaleType="fitCenter" />
-
-                <ImageView
-                    android:id="@+id/imageViewAnimal6"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:contentDescription="동물 6"
-                    android:scaleType="fitCenter" />
-
-            </LinearLayout>
-
+                android:layout_weight="1"
+                android:padding="5dp"
+                app:srcCompat="@drawable/image2"	/>
+            <ImageView
+                android:id="@+id/imageView3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="5dp"
+                app:srcCompat="@drawable/image3"	/>
+            <ImageView
+                android:id="@+id/imageView4"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="5dp"
+                app:srcCompat="@drawable/image4"	/>
+            <ImageView
+                android:id="@+id/imageView5"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="5dp"
+                app:srcCompat="@drawable/image5"	/>
+            <ImageView
+                android:id="@+id/imageView6"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="5dp"
+                app:srcCompat="@drawable/image6"	/>
         </LinearLayout>
-
+        <LinearLayout
+            android:id="@+id/rightLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"></LinearLayout>
     </LinearLayout>
-
 </LinearLayout>

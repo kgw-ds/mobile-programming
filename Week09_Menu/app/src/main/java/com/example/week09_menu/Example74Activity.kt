@@ -1,66 +1,76 @@
 package com.example.week09_menu
 
+// 예제 7-4 액션 바 - 찬성/반대
+
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
-// 예제 7-4 액션 바에 찬성/반대 액션 아이템 적용하기
 class Example74Activity : AppCompatActivity() {
-
-    private var yesCount = 0
-    private var noCount = 0
-
-    // 액션 아이템(yes_layout, no_layout) 안의 횟수 표시 텍스트뷰
-    private var tvYesCount: TextView? = null
-    private var tvNoCount: TextView? = null
+    //OK	버튼과	No	버튼의	카운트를	표시할	텍스트	뷰
+    lateinit	var	m_OkCount	:	TextView
+    lateinit	var	m_NoCount	:   TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // enableEdgeToEdge()
         setContentView(R.layout.activity_example74)
-
-        // 툴 바를 액션 바로 지정
-        setSupportActionBar(findViewById<Toolbar>(R.id.toolbar))
-
-        findViewById<Button>(R.id.buttonYes).setOnClickListener {
-            yesCount++
-            updateCounts()
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
-        findViewById<Button>(R.id.buttonNo).setOnClickListener {
-            noCount++
-            updateCounts()
+        val	button_ok	:	Button	=	findViewById(R.id.button_ok)
+        val	button_no	:	Button	=	findViewById(R.id.button_no)
+        //OK	버튼	클릭	시	카운트	증가
+        button_ok.setOnClickListener	{
+            val	num	=	(Integer.parseInt(m_OkCount.text.toString())+1)
+            m_OkCount.text	=		num.toString()
+        }
+        //NO	버튼	클릭	시	카운트	증가
+        button_no.setOnClickListener	{
+            val	num	=	(Integer.parseInt(m_NoCount.text.toString())+1)
+            m_NoCount.text	=		num.toString()
         }
     }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.actionbar_menu, menu)
-
-        // actionLayout으로 지정한 레이아웃에서 텍스트뷰 찾기
-        tvYesCount = menu.findItem(R.id.itemYes).actionView?.findViewById(R.id.textViewYesCount)
-        tvNoCount = menu.findItem(R.id.itemNo).actionView?.findViewById(R.id.textViewNoCount)
-        updateCounts()
-        return true
+    override	fun	onCreateOptionsMenu(menu:	Menu?):	Boolean	{
+        menuInflater.inflate(R.menu.menu_74,menu)
+        //찬성	메뉴(menu_up)를	ok_layout	레이아웃	적용
+        val	item_ok	=	menu?.findItem(R.id.menu_up)
+        item_ok?.setActionView(R.layout.ok_layout	)
+        val	oklayout		=	item_ok?.actionView
+        if	(oklayout	!=	null)	{
+            m_OkCount	=	oklayout.findViewById(R.id.thumbs_up_num)
+        }
+        //반대	메뉴(menu_down)를	no_layout	레이아웃	적용
+        val	item_no	=	menu?.findItem(R.id.menu_down)
+        item_no?.setActionView(R.layout.no_layout_74	)
+        val	nolayout		=	item_no?.actionView
+        if	(nolayout	!=	null)	{
+            m_NoCount	=	nolayout.findViewById(R.id.thumbs_up_num)
+        }
+        return	super.onCreateOptionsMenu(menu)
     }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.itemReset -> {
-                yesCount = 0
-                noCount = 0
-                updateCounts()
+    override	fun	onOptionsItemSelected(item:	MenuItem):	Boolean	{
+        when(item.itemId)	{
+            //'초기화'	메뉴	선택	시	카운트	리셋
+            R.id.menu_init	->	{
+                m_OkCount.text="0"
+                m_NoCount.text	=	"0"
+                return	true
             }
-            // 종료: 이 예제 화면을 닫음 (통합 앱이라 예제 목록으로 돌아감)
-            R.id.itemExit -> finish()
-            else -> return super.onOptionsItemSelected(item)
+            //'종료'	메뉴	선택	시	액티비티	종료
+            R.id.menu_close	->	{
+                finish()
+                return	true
+            }
         }
-        return true
-    }
-
-    private fun updateCounts() {
-        tvYesCount?.text = yesCount.toString()
-        tvNoCount?.text = noCount.toString()
+        return	super.onOptionsItemSelected(item)
     }
 }

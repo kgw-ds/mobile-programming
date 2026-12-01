@@ -6,4 +6,41 @@
     </style>
 
     <style name="Theme.Week09Menu" parent="Base.Theme.Week09Menu" />
+
+    <!-- 예제 7-1 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week09Menu.Ex71" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Base.myTheme.Week09Menu.Ex71" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/ColorBar</item>
+        <item name="android:statusBarColor">@color/ColorBar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.Week09Menu.Ex71" parent="Base.myTheme.Week09Menu.Ex71" />
+
+    <!-- 예제 7-2 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week09Menu.Ex72" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week09Menu.Ex72" parent="Base.Theme.Week09Menu.Ex72" />
+
+    <!-- 예제 7-3 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week09Menu.Ex73" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week09Menu.Ex73" parent="Base.Theme.Week09Menu.Ex73" />
+
+    <!-- 예제 7-4 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week09Menu.Ex74" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ActionBar</item>
+        <item name="android:statusBarColor">@color/statusBar_74</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.Week09Menu.Ex74" parent="Base.Theme.Week09Menu.Ex74" />
+
+    <!-- 예제 7-5 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week09Menu.Ex75" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/statusBar_75</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Theme.Week09Menu.Ex75" parent="Base.Theme.Week09Menu.Ex75" />
 </resources>
