@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 예제 4-2 선형 레이아웃을 적용하여 비교 연산 맞히기 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".Example42Activity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LinearLayout 실습"
+        android:textColor="@color/title_green"
+        android:textSize="22sp"
+        android:textStyle="bold|italic" />
+
+    <!-- 비교할 그림 (왼쪽 고양이 무리 ○ 오른쪽 고양이 무리) -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="비교할 그림"
+        android:scaleType="fitCenter"
+        android:src="@drawable/bg" />
+
+    <!-- 비교 연산자 버튼 3개를 가로로 같은 비율로 배치 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/imageViewGreater"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="크다"
+            android:onClick="onClickChoice"
+            android:src="@drawable/btn1m" />
+
+        <ImageView
+            android:id="@+id/imageViewLess"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="작다"
+            android:onClick="onClickChoice"
+            android:src="@drawable/btn2m" />
+
+        <ImageView
+            android:id="@+id/imageViewEqual"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="같다"
+            android:onClick="onClickChoice"
+            android:src="@drawable/btn3m" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 예제 4-3 프레임 레이아웃을 적용하여 캐릭터 꾸미기 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".Example43Activity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FrameLayout 실습"
+        android:textColor="@color/title_green"
+        android:textSize="22sp"
+        android:textStyle="bold|italic" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- 왼쪽: 캐릭터 + 왕관/목걸이 아이템 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- 프레임 레이아웃: 몸 위에 드레스, 목걸이, 왕관을 겹쳐서 표시 -->
+            <FrameLayout
+                android:layout_width="160dp"
+                android:layout_height="310dp"
+                android:layout_gravity="center_horizontal">
+
+                <ImageView
+                    android:id="@+id/imageViewBody"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="30dp"
+                    android:contentDescription="캐릭터"
+                    android:src="@drawable/body" />
+
+                <ImageView
+                    android:id="@+id/imageViewObjDress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginTop="136dp"
+                    android:contentDescription="입은 드레스"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/imageViewObjNecklace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginTop="150dp"
+                    android:contentDescription="착용한 목걸이"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/imageViewObjCrown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="착용한 왕관"
+                    android:visibility="invisible" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imageViewCrown1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="왕관 1"
+                    android:onClick="onClickChoice"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/crown1" />
+
+                <ImageView
+                    android:id="@+id/imageViewCrown2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="왕관 2"
+                    android:onClick="onClickChoice"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/crown2" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imageViewNecklace1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="목걸이 1"
+                    android:onClick="onClickChoice"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/necklace1" />
+
+                <ImageView
+                    android:id="@+id/imageViewNecklace2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="목걸이 2"
+                    android:onClick="onClickChoice"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/necklace2" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 오른쪽: 드레스 아이템 3개 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imageViewDress1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:contentDescription="드레스 1"
+                android:onClick="onClickChoice"
+                android:scaleType="fitCenter"
+                android:src="@drawable/dress1" />
+
+            <ImageView
+                android:id="@+id/imageViewDress2"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:contentDescription="드레스 2"
+                android:onClick="onClickChoice"
+                android:scaleType="fitCenter"
+                android:src="@drawable/dress2" />
+
+            <ImageView
+                android:id="@+id/imageViewDress3"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:contentDescription="드레스 3"
+                android:onClick="onClickChoice"
+                android:scaleType="fitCenter"
+                android:src="@drawable/dress3" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/buttonReset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/button_cyan"
+        android:onClick="onClickReset"
+        android:text="다시하기"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
