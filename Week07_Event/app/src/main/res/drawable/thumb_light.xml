@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- '라이트' 스위치의 손잡이(thumb): 켜지면 ON, 꺼지면 OFF 이미지 -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/on3" android:state_checked="true" />
-    <item android:drawable="@drawable/off3" />
-</selector>

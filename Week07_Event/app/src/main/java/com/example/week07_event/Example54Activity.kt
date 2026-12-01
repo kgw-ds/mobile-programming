@@ -1,45 +1,50 @@
 package com.example.week07_event
 
+// 예제 5-4 토글 버튼 - 조명 켜고 끄기
+
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.ToggleButton
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
-// 예제 5-4 토글 버튼을 적용하여 화면 속 조명을 켜고 끄기
 class Example54Activity : AppCompatActivity() {
-
-    private lateinit var ivRoom: ImageView
-    private lateinit var ivLights: Array<ImageView>
-
-    // 조명이 꺼졌을 때 / 켜졌을 때 이미지
-    private val lightOff = intArrayOf(R.drawable.light11, R.drawable.light12, R.drawable.light13)
-    private val lightOn = intArrayOf(R.drawable.light21, R.drawable.light22, R.drawable.light23)
-
+    lateinit	var	tbObj: ToggleButton
+    lateinit	var	ivObj1:	ImageView
+    lateinit	var	ivObj2:	ImageView
+    lateinit	var	ivObj3:	ImageView
+    lateinit	var	ivObj:	ImageView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_example54)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+        tbObj=findViewById(R.id.toggleButton)
+        ivObj1=findViewById(R.id.imageView1)
+        ivObj2=findViewById(R.id.imageView2)
+        ivObj3=findViewById(R.id.imageView3)
+        ivObj=findViewById(R.id.imageView)
 
-        ivRoom = findViewById(R.id.imageViewRoom)
-        ivLights = arrayOf(
-            findViewById(R.id.imageViewLight1),
-            findViewById(R.id.imageViewLight2),
-            findViewById(R.id.imageViewLight3)
-        )
-
-        val tbLight = findViewById<ToggleButton>(R.id.toggleButtonLight)
-
-        // 토글 버튼의 ON/OFF 상태가 바뀔 때 호출
-        tbLight.setOnCheckedChangeListener { button, isChecked ->
-            if (isChecked) {
-                // ON: 밝은 방, 켜진 조명, ON 스위치
-                ivRoom.setImageResource(R.drawable.bg2)
-                ivLights.forEachIndexed { i, iv -> iv.setImageResource(lightOn[i]) }
-                button.setBackgroundResource(R.drawable.on)
-            } else {
-                // OFF: 어두운 방, 꺼진 조명, OFF 스위치
-                ivRoom.setImageResource(R.drawable.bg1)
-                ivLights.forEachIndexed { i, iv -> iv.setImageResource(lightOff[i]) }
-                button.setBackgroundResource(R.drawable.off)
+        tbObj.setOnCheckedChangeListener	{	buttonView,	isChecked	->
+            if(isChecked)	{
+                ivObj1.setImageResource(R.drawable.light21)
+                ivObj2.setImageResource(R.drawable.light22)
+                ivObj3.setImageResource(R.drawable.light23)
+                tbObj.setBackgroundResource(R.drawable.on)
+                ivObj.setImageResource(R.drawable.bg2)
+            }
+            else{
+                ivObj1.setImageResource(R.drawable.light11)
+                ivObj2.setImageResource(R.drawable.light12)
+                ivObj3.setImageResource(R.drawable.light13)
+                tbObj.setBackgroundResource(R.drawable.off)
+                ivObj.setImageResource(R.drawable.bg1)
             }
         }
     }

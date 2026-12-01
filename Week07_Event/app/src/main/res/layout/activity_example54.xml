@@ -1,80 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 예제 5-4 토글 버튼을 적용하여 화면 속 조명을 켜고 끄기 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
+    android:layout_height="wrap_content"
+    android:layout_margin="20dp"
     android:orientation="vertical"
-    android:padding="16dp"
     tools:context=".Example54Activity">
-
     <TextView
+        android:id="@+id/textView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="left"
         android:text="ToggleButton 실습"
-        android:textColor="@color/title_green"
-        android:textSize="22sp"
-        android:textStyle="bold|italic" />
-
-    <!-- 방 배경 위에 조명 3개와 벽면 스위치(토글 버튼)를 겹쳐서 배치 -->
+        android:textColor="#8BC34A"
+        android:textSize="25sp"
+        android:textStyle="bold|italic"	/>
     <FrameLayout
-        android:layout_width="320dp"
-        android:layout_height="286dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dp">
-
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp">
         <ImageView
-            android:id="@+id/imageViewRoom"
+            android:id="@+id/imageView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="방"
-            android:scaleType="fitXY"
-            android:src="@drawable/bg1" />
-
-        <ImageView
-            android:id="@+id/imageViewLight1"
-            android:layout_width="43dp"
-            android:layout_height="83dp"
-            android:layout_marginStart="115dp"
-            android:contentDescription="조명 1"
-            android:scaleType="fitXY"
-            android:src="@drawable/light11" />
-
-        <ImageView
-            android:id="@+id/imageViewLight2"
-            android:layout_width="43dp"
-            android:layout_height="105dp"
-            android:layout_marginStart="157dp"
-            android:contentDescription="조명 2"
-            android:scaleType="fitXY"
-            android:src="@drawable/light12" />
-
-        <ImageView
-            android:id="@+id/imageViewLight3"
-            android:layout_width="43dp"
-            android:layout_height="96dp"
-            android:layout_marginStart="201dp"
-            android:contentDescription="조명 3"
-            android:scaleType="fitXY"
-            android:src="@drawable/light13" />
-
-        <!-- 글자 없이 ON/OFF 이미지로만 상태를 표시하는 토글 버튼 -->
+            android:layout_height="wrap_content"
+            android:scaleType="fitStart"
+            app:srcCompat="@drawable/bg1"	/>
+        <LinearLayout
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="20dp"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/imageView1"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:scaleType="fitStart"
+                app:srcCompat="@drawable/light11"	/>
+            <ImageView
+                android:id="@+id/imageView2"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:scaleType="fitStart"
+                app:srcCompat="@drawable/light12"	/>
+            <ImageView
+                android:id="@+id/imageView3"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:scaleType="fitStart"
+                app:srcCompat="@drawable/light13"	/>
+        </LinearLayout>
         <ToggleButton
-            android:id="@+id/toggleButtonLight"
-            android:layout_width="32dp"
-            android:layout_height="43dp"
-            android:layout_marginStart="273dp"
-            android:layout_marginTop="95dp"
+            android:id="@+id/toggleButton"
+            android:layout_width="35dp"
+            android:layout_height="60dp"
+            android:layout_gravity="right"
+            android:layout_marginTop="120dp"
+            android:layout_marginRight="20dp"
             android:background="@drawable/off"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:text=""
-            android:textOff=""
-            android:textOn="" />
-
+            android:textOff='""'
+            android:textOn='""'	/>
     </FrameLayout>
-
 </LinearLayout>

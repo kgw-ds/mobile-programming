@@ -1,27 +1,54 @@
 package com.example.week07_event
 
-import android.os.Bundle
-import android.widget.RadioGroup
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+// 예제 5-3 라디오 버튼 - 동물 그림자 찾기
 
-// 예제 5-3 라디오 버튼을 적용하여 동물 그림자 찾기 퀴즈 만들기
-// 고양이와 같은 모양의 그림자 → 정답은 2번
+import android.os.Bundle
+import android.widget.CompoundButton
+import android.widget.RadioButton
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
 class Example53Activity : AppCompatActivity() {
+    lateinit	var	rbObj1:	RadioButton
+    lateinit	var	rbObj2:	RadioButton
+    lateinit	var	rbObj3:	RadioButton
+    lateinit	var	rbObj4:	RadioButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_example53)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
-        val rgShadow = findViewById<RadioGroup>(R.id.radioGroupShadow)
+        rbObj1=findViewById(R.id.radioButton1)
+        rbObj2=findViewById(R.id.radioButton2)
+        rbObj3=findViewById(R.id.radioButton3)
+        rbObj4=findViewById(R.id.radioButton4)
 
-        // 라디오 버튼 선택이 바뀔 때마다 호출
-        rgShadow.setOnCheckedChangeListener { _, checkedId ->
-            if (checkedId == R.id.radioButton2) {
-                Toast.makeText(this, "맞았습니다.", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "틀렸습니다.", Toast.LENGTH_SHORT).show()
+        val	listener = CompoundButton.OnCheckedChangeListener{ buttonView, isChecked	->
+            if(isChecked){
+                when(buttonView.id){
+                    R.id.radioButton1 -> Toast.makeText(applicationContext,
+                        "틀렸습니다.",	Toast.LENGTH_SHORT).show()
+                    R.id.radioButton2 -> Toast.makeText(applicationContext,
+                        "맞았습니다.",	Toast.LENGTH_SHORT).show()
+                    R.id.radioButton3 -> Toast.makeText(applicationContext,
+                        "틀렸습니다.",	Toast.LENGTH_SHORT).show()
+                    R.id.radioButton4 -> Toast.makeText(applicationContext,
+                        "틀렸습니다.",	Toast.LENGTH_SHORT).show()
+                }
             }
         }
+        rbObj1.setOnCheckedChangeListener(listener)
+        rbObj2.setOnCheckedChangeListener(listener)
+        rbObj3.setOnCheckedChangeListener(listener)
+        rbObj4.setOnCheckedChangeListener(listener)
     }
 }

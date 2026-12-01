@@ -1,81 +1,84 @@
 package com.example.week07_event
 
+// 예제 5-2 체크박스 - 소방관 용품 찾기
+
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.CompoundButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
-// 예제 5-2 체크박스를 적용하여 소방관 용품 찾기 퀴즈 만들기
-// 정답: 소방차 + 장갑 (핸드믹서, 청진기는 오답)
 class Example52Activity : AppCompatActivity() {
-
-    private val names = arrayOf("소방차", "핸드믹서", "청진기", "장갑")
-    private val answers = booleanArrayOf(true, false, false, true)
-
-    private lateinit var checkBoxes: Array<CheckBox>
-    private lateinit var btnResult: Button
-    private lateinit var tvResult: TextView
-
-    // 결과를 보여준 상태인지 여부 (true면 버튼이 <재시작하기>)
-    private var isFinished = false
+    lateinit	var	cbObj1: CheckBox
+    lateinit	var	cbObj2:	CheckBox
+    lateinit	var	cbObj3:	CheckBox
+    lateinit	var	cbObj4:	CheckBox
+    lateinit	var	btnObj: Button
+    lateinit	var	tvObj: TextView
+    var	flag	=	false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_example52)
-
-        checkBoxes = arrayOf(
-            findViewById(R.id.checkBox1),
-            findViewById(R.id.checkBox2),
-            findViewById(R.id.checkBox3),
-            findViewById(R.id.checkBox4)
-        )
-        btnResult = findViewById(R.id.buttonResult)
-        tvResult = findViewById(R.id.textViewResult)
-
-        btnResult.setOnClickListener {
-            if (isFinished) restart() else showResult()
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
-    }
+        cbObj1=findViewById(R.id.checkBox1)
+        cbObj2=findViewById(R.id.checkBox2)
+        cbObj3=findViewById(R.id.checkBox3)
+        cbObj4=findViewById(R.id.checkBox4)
+        btnObj=findViewById(R.id.button)
+        tvObj=findViewById(R.id.textViewResult)
 
-    // <결과보기>: 선택한 물건 이름을 토스트로, 정답 여부를 버튼 아래에 출력
-    private fun showResult() {
-        val selected = names.filterIndexed { i, _ -> checkBoxes[i].isChecked }
-
-        if (selected.isEmpty()) {
-            Toast.makeText(this, "소방관의 용품을 선택해주세요", Toast.LENGTH_SHORT).show()
-            return
+        val listener = CompoundButton.OnCheckedChangeListener{ buttonView, isChecked ->
+            if(isChecked){
+                when(buttonView.id){
+                    R.id.checkBox1 -> Toast.makeText(applicationContext,
+                        "소방차를 선택했습니다.",	Toast.LENGTH_LONG).show()
+                    R.id.checkBox2 -> Toast.makeText(applicationContext,
+                        "거품기를 선택했습니다.",	Toast.LENGTH_LONG).show()
+                    R.id.checkBox3 -> Toast.makeText(applicationContext,
+                        "청진기를 선택했습니다.",	Toast.LENGTH_LONG).show()
+                    R.id.checkBox4 -> Toast.makeText(applicationContext,
+                        "장갑을 선택했습니다.",	Toast.LENGTH_LONG).show()
+                }
+            }
         }
 
-        val list = selected.joinToString(", ")
-        Toast.makeText(this, "$list${objectParticle(list)} 선택했습니다.", Toast.LENGTH_SHORT).show()
+        cbObj1.setOnCheckedChangeListener(listener)
+        cbObj2.setOnCheckedChangeListener(listener)
+        cbObj3.setOnCheckedChangeListener(listener)
+        cbObj4.setOnCheckedChangeListener(listener)
 
-        // 정답 체크박스만 모두 선택했을 때 정답
-        val isCorrect = checkBoxes.indices.all { checkBoxes[it].isChecked == answers[it] }
-        tvResult.text = if (isCorrect) "맞았습니다" else "틀렸습니다"
-
-        // 결과를 보여준 뒤에는 체크를 바꾸지 못하게 하고 버튼을 <재시작하기>로 변경
-        checkBoxes.forEach { it.isEnabled = false }
-        btnResult.text = "재시작하기"
-        isFinished = true
-    }
-
-    // <재시작하기>: 처음 상태로 되돌림
-    private fun restart() {
-        checkBoxes.forEach {
-            it.isChecked = false
-            it.isEnabled = true
+        btnObj.setOnClickListener {
+            if (!flag) {
+                if (cbObj1.isChecked && cbObj4.isChecked) {
+                    tvObj.text = "맞았습니다"
+                    btnObj.text = "재시작하기"
+                    flag = true
+                } else {
+                    tvObj.text = "틀렸습니다"
+                    btnObj.text = "재시작하기"
+                    flag = true
+                }
+            } else {
+                cbObj1.isChecked = false
+                cbObj2.isChecked = false
+                cbObj3.isChecked = false
+                cbObj4.isChecked = false
+                btnObj.text = "결과보기"
+                tvObj.text = "소방관의 용품을 선택해주세요"
+                flag = false
+            }
         }
-        tvResult.text = "소방관의 용품을 선택해주세요"
-        btnResult.text = "결과보기"
-        isFinished = false
-    }
-
-    // 마지막 글자에 받침이 있으면 '을', 없으면 '를'
-    private fun objectParticle(word: String): String {
-        val last = word.last()
-        if (last !in '가'..'힣') return "을(를)"
-        return if ((last - '가') % 28 != 0) "을" else "를"
     }
 }

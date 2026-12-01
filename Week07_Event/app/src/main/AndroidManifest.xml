@@ -23,23 +23,33 @@
 
         <activity
             android:name=".Example51Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week07Event.Ex51"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".Example52Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week07Event.Ex52"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".Example53Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week07Event.Ex53"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".Example54Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week07Event.Ex54"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".Example55Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week07Event.Ex55"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
