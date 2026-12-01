@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Week13WebServer" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.Week13WebServer" parent="Base.Theme.Week13WebServer" />
+
+    <!-- 예제 14-1 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week13WebServer.Ex141" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week13WebServer.Ex141" parent="Base.Theme.Week13WebServer.Ex141" />
+
+    <!-- 예제 14-2 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week13WebServer.Ex142" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week13WebServer.Ex142" parent="Base.Theme.Week13WebServer.Ex142" />
+
+    <!-- 예제 14-3 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week13WebServer.Ex143" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week13WebServer.Ex143" parent="Base.Theme.Week13WebServer.Ex143" />
+
+    <!-- 예제 14-4 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week13WebServer.Ex144" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week13WebServer.Ex144" parent="Base.Theme.Week13WebServer.Ex144" />
+</resources>
