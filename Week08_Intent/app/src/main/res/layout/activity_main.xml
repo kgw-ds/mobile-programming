@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
-    android:fitsSystemWindows="true"
     android:padding="20dp">
 
     <TextView
@@ -15,6 +20,27 @@
         android:textSize="20sp"
         android:textStyle="bold"
         android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnExample61"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 6-1 명시적 인텐트 - 스플래시 화면"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample62"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 6-2 명시적 인텐트 - 틀린 그림 찾기"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample63"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 6-3 명시적 인텐트 - 모양 퀴즈"
+        android:layout_marginBottom="12dp" />
 
     <Button
         android:id="@+id/btnExample64"
@@ -30,3 +56,5 @@
         android:text="예제 6-5 인텐트 필터 - 이메일 보내기" />
 
 </LinearLayout>
+
+</ScrollView>

@@ -22,12 +22,56 @@
         </activity>
 
         <activity
+            android:name=".Example61Activity"
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex61"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Example61LoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex61" />
+
+        <activity
+            android:name=".Example62Activity"
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex62"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Example62GameActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex62" />
+
+        <activity
+            android:name=".Example63Activity"
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex63"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Example63GameActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex63" />
+
+        <activity
             android:name=".Example64Activity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Week08Intent.Ex64"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".Example65Activity"
-            android:exported="false" />
+            android:exported="true"
+            android:theme="@style/Theme.Week08Intent.Ex65"
+            android:windowSoftInputMode="adjustResize">
+            <!-- 인텐트 필터: 다른 앱의 메일 보내기(SEND) 요청을 받을 수 있음 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="message/rfc822" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>

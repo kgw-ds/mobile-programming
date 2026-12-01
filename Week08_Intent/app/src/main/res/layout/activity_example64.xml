@@ -1,40 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 예제 6-4 암시적 인텐트로 웹 페이지 이동하기 -->
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
+    android:layout_margin="20dp"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="16dp"
     tools:context=".Example64Activity">
 
     <TextView
+        android:id="@+id/textView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="left"
         android:text="ImplicitIntent 실습"
-        android:textColor="@color/title_green"
-        android:textSize="22sp"
-        android:textStyle="bold|italic" />
-
+        android:textColor="#8BC34A"
+        android:textSize="25sp"
+        android:textStyle="bold|italic"	/>
     <EditText
-        android:id="@+id/editTextUrl"
+        android:id="@+id/editText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:hint="웹 URL을 입력하세요"
-        android:imeOptions="actionGo"
-        android:inputType="textUri" />
-
+        android:layout_marginTop="20dp"
+        android:hint="웹 URL를 입력하세요"	/>
     <Button
-        android:id="@+id/buttonWeb"
+        android:id="@+id/button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="@color/button_cyan"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#00ACC1"
         android:text="웹페이지보기"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textSize="20sp"	/>
 
 </LinearLayout>

@@ -1,44 +1,36 @@
 package com.example.week08_intent
 
-import android.content.ActivityNotFoundException
+// 예제 6-4 암시적 인텐트 - 웹 페이지 이동
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
-// 예제 6-4 암시적 인텐트로 웹 페이지 이동하기
 class Example64Activity : AppCompatActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_example64)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
-        val etUrl = findViewById<EditText>(R.id.editTextUrl)
-
-        findViewById<Button>(R.id.buttonWeb).setOnClickListener {
-            var url = etUrl.text.toString().trim()
-
-            if (url.isEmpty()) {
-                Toast.makeText(this, "웹 URL을 입력하세요", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            // www.hanbit.co.kr 처럼 입력해도 열리도록 http(s):// 가 없으면 붙여줌
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                url = "https://$url"
-            }
-
-            // 암시적 인텐트: 액션(ACTION_VIEW)과 데이터(URL)만 지정하면
-            // 이를 처리할 수 있는 앱(브라우저)이 실행됨
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            try {
-                startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(this, "웹 페이지를 열 수 있는 앱이 없습니다", Toast.LENGTH_SHORT).show()
-            }
+        val	editText: EditText = findViewById(R.id.editText)
+        val	button:	Button = findViewById(R.id.button);
+        button.setOnClickListener {
+            val	url = editText.text.toString() // EditText에 입력된 텍스트 가져오기
+            // TODO : web browsing by implicit intent
+            val	intent = Intent(Intent.ACTION_VIEW)
+            intent.data = Uri.parse("http://"+url) // 사용자가 입력한 URL을 Uri로 설정
+            startActivity(intent) // 웹 브라우저를 열고 지정된 URL을 표시하도록 인텐트를 실행
         }
     }
 }

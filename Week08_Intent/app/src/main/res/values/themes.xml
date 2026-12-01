@@ -6,4 +6,29 @@
     </style>
 
     <style name="Theme.Week08Intent" parent="Base.Theme.Week08Intent" />
+
+    <!-- 예제 6-1 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week08Intent.Ex61" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week08Intent.Ex61" parent="Base.Theme.Week08Intent.Ex61" />
+
+    <!-- 예제 6-2 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week08Intent.Ex62" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week08Intent.Ex62" parent="Base.Theme.Week08Intent.Ex62" />
+
+    <!-- 예제 6-3 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week08Intent.Ex63" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week08Intent.Ex63" parent="Base.Theme.Week08Intent.Ex63" />
+
+    <!-- 예제 6-4 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week08Intent.Ex64" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week08Intent.Ex64" parent="Base.Theme.Week08Intent.Ex64" />
+
+    <!-- 예제 6-5 화면 테마 (교재 예제 테마 그대로) -->
+    <style name="Base.Theme.Week08Intent.Ex65" parent="Theme.Material3.DayNight.NoActionBar">
+    </style>
+    <style name="Theme.Week08Intent.Ex65" parent="Base.Theme.Week08Intent.Ex65" />
 </resources>
