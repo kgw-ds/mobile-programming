@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 예제 7-4 액션 바에 찬성/반대 액션 아이템 적용하기 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".Example74Activity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/toolbar_teal"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:title="ActionBarProject"
+        app:titleTextColor="@android:color/white" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ActionBar 실습"
+            android:textColor="@color/title_green"
+            android:textSize="22sp"
+            android:textStyle="bold|italic" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="찬성 반대 고민하는 사람"
+                android:scaleType="fitCenter"
+                android:src="@drawable/image" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonYes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:backgroundTint="@color/toolbar_teal"
+                android:text="찬성"
+                app:cornerRadius="4dp"
+                app:icon="@drawable/thumbs_up"
+                app:iconTint="@null" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonNo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:backgroundTint="@color/toolbar_teal"
+                android:text="반대"
+                app:cornerRadius="4dp"
+                app:icon="@drawable/thumbs_down"
+                app:iconTint="@null" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

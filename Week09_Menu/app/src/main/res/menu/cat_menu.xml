@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/catGreat"
+        android:title="크다" />
+
+    <item
+        android:id="@+id/catSmall"
+        android:title="작다" />
+
+    <item
+        android:id="@+id/catEqual"
+        android:title="같다" />
+</menu>
