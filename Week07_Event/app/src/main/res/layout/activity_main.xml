@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:fitsSystemWindows="true"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="7주차 이벤트 처리 실습"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnExample51"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 5-1 버튼 - 그림 퀴즈"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample52"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 5-2 체크박스 - 소방관 용품 찾기"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample53"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 5-3 라디오 버튼 - 동물 그림자 찾기"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample54"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 5-4 토글 버튼 - 조명 켜고 끄기"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnExample55"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예제 5-5 스위치 - 고양이와 조명 조작" />
+
+</LinearLayout>

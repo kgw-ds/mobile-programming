@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 예제 5-5 스위치를 적용하여 고양이와 조명 조작하기 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".Example55Activity">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Switch 실습"
+        android:textColor="@color/title_green"
+        android:textSize="22sp"
+        android:textStyle="bold|italic" />
+
+    <!-- 창문 위에 조명과 고양이를 겹쳐서 배치 -->
+    <FrameLayout
+        android:layout_width="320dp"
+        android:layout_height="167dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp">
+
+        <ImageView
+            android:id="@+id/imageViewWindow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="창문"
+            android:scaleType="fitXY"
+            android:src="@drawable/window" />
+
+        <ImageView
+            android:id="@+id/imageViewLamp"
+            android:layout_width="64dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="128dp"
+            android:layout_marginTop="13dp"
+            android:contentDescription="조명"
+            android:scaleType="fitXY"
+            android:src="@drawable/light31" />
+
+        <ImageView
+            android:id="@+id/imageViewCat"
+            android:layout_width="104dp"
+            android:layout_height="82dp"
+            android:layout_marginStart="108dp"
+            android:layout_marginTop="81dp"
+            android:contentDescription="고양이"
+            android:scaleType="fitXY"
+            android:src="@drawable/cat5"
+            android:visibility="invisible" />
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchCat"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="32dp"
+            android:switchPadding="8dp"
+            android:text="고양이"
+            android:textSize="16sp" />
+
+        <!-- 손잡이를 ON/OFF 이미지로 바꾼 스위치 (테마 색이 덮어쓰지 않도록 AppCompat 기본 스타일 지정) -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchLight"
+            style="@style/Widget.AppCompat.CompoundButton.Switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:switchPadding="8dp"
+            android:text="라이트"
+            android:textSize="16sp"
+            android:thumb="@drawable/thumb_light" />
+
+    </LinearLayout>
+
+</LinearLayout>
